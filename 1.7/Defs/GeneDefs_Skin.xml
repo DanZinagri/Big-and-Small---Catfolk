@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Vanilla-pattern skin colour gene. Colour sampled from sandstone as it renders in game
+       (~165,132,98), nudged slightly lighter for the skin shader. -->
+  <GeneDef ParentName="GeneSkinColorOverride">
+    <defName>DZ_Skin_Sandstone</defName>
+    <label>sandstone skin</label>
+    <labelShortAdj>sandy</labelShortAdj>
+    <description>Carriers of this gene produce a pigment that turns their skin the warm tan of weathered sandstone.</description>
+    <skinColorOverride>(170, 136, 100)</skinColorOverride>
+    <displayOrderInCategory>69</displayOrderInCategory>
+    <symbolPack>
+      <prefixSymbols>
+        <li><symbol>sand</symbol></li>
+        <li><symbol>dune</symbol></li>
+      </prefixSymbols>
+    </symbolPack>
+  </GeneDef>
+
+</Defs>

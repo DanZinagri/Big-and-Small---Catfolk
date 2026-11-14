@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Parent DZ_CatfolkStatsBase lives in Defs/GeneDefs_Stats.xml. Inherit="False" drops the
+       base's move speed and caravan speed; rest rate 1.2 is restated so the sphinx keeps it. -->
+  <GeneDef ParentName="DZ_CatfolkStatsBase">
+    <defName>DZ_Sphinx_Stats</defName>
+    <label>sphinx's calm</label>
+    <description>Carriers of this gene have the unshakable composure of the sphinx: hard to break, hard to hurt, and hard to argue with.</description>
+    <statOffsets Inherit="False">
+      <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+      <PainShockThreshold>0.1</PainShockThreshold>
+      <SocialImpact>0.15</SocialImpact>
+      <NegotiationAbility>0.15</NegotiationAbility>
+    </statOffsets>
+    <statFactors Inherit="False">
+      <RestRateMultiplier>1.2</RestRateMultiplier>
+    </statFactors>
+  </GeneDef>
+
+</Defs>

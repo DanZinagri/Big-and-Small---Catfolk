@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DZ_SphinxRiddle_Stumped>Stumped</DZ_SphinxRiddle_Stumped>
+  <DZ_SphinxRiddle_Solved>Solved it</DZ_SphinxRiddle_Solved>
+  <DZ_SphinxRiddle_StumpChance>Stump chance: {0}</DZ_SphinxRiddle_StumpChance>
+</LanguageData>

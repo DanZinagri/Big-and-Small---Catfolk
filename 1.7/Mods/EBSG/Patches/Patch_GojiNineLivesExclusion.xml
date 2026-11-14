@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Goji's Misc Genes has its own "nine lives" (Goji_NineLives, birthday-charged vanilla death
+       refusal). Give it our tag so it conflicts with ours, and with Deathless, which shares the tag.
+       Matches nothing when Goji's mod isn't loaded. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="Goji_NineLives"]/exclusionTags</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/GeneDef[defName="Goji_NineLives"]/exclusionTags</xpath>
+      <value>
+        <li>DZ_NineLives_Deathless</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/GeneDef[defName="Goji_NineLives"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/GeneDef[defName="Goji_NineLives"]</xpath>
+        <value>
+          <exclusionTags>
+            <li>DZ_NineLives_Deathless</li>
+          </exclusionTags>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+</Patch>

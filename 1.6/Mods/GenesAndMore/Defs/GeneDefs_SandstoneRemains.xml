@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Butchering yields sandstone chunks instead of meat and leather. MeatAmount/LeatherAmount x0
+       stop vanilla Pawn.ButcherProducts making either; the Big and Small framework's ButcherProducts
+       postfix adds the PawnExtension butcherProducts (count x body size, rounded randomly). -->
+  <GeneDef>
+    <defName>DZ_SandstoneRemains</defName>
+    <label>sandstone remains</label>
+    <description>Carriers of this gene are part stone. Butchering them yields chunks of sandstone instead of meat and leather.</description>
+    <!-- Placeholder icon. -->
+    <iconPath>UI/Icons/Genes/CatIcon</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>710</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <customEffectDescriptions>
+      <li>Butchering yields about 2 sandstone chunks (scaled by body size) instead of meat and leather.</li>
+    </customEffectDescriptions>
+    <statFactors>
+      <MeatAmount>0</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+    </statFactors>
+    <modExtensions>
+      <li Class="BigAndSmall.PawnExtension">
+        <butcherProducts>
+          <li>
+            <thingDef>ChunkSandstone</thingDef>
+            <count>2</count>
+            <scaleToBodySize>true</scaleToBodySize>
+          </li>
+        </butcherProducts>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+</Defs>

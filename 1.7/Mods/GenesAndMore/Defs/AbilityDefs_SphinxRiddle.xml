@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Sphinx's riddle (C#: BigSmallCatfolk.CompAbilityEffect_SphinxRiddle, see Source/BigSmallCatfolk).
+       Hits every pawn but the caster within radius = baseRadius x psychic sensitivity x body size.
+       Stump chance per pawn = chancePerPoint x ((caster Intellectual + Social) - (target Intellectual + Social)),
+       clamped to minChance..maxChance; pawns without skills (animals, mechs) count as 0.
+       Stumped: Stun damage 20 = 10 s, the same as Big and Small's point-blank petrification.
+       Solved: one stack of DZ_RiddleSolved on the caster. Cooldown 180000 ticks = 3 days. -->
+
+  <AbilityDef>
+    <defName>DZ_SphinxRiddle</defName>
+    <label>sphinx's riddle</label>
+    <description>Pose a riddle to everyone nearby. Those who can't answer it are left stunned, lost in thought. Every one who solves it wounds the sphinx's pride.\n\nThe chance to stump each listener is 10% for every point the sphinx's intellectual plus social skill exceeds theirs (1% to 99%). The radius grows with the sphinx's psychic sensitivity and body size.</description>
+    <!-- Egypt icons created by Good Ware - Flaticon (https://www.flaticon.com/free-icons/egypt); credit required. -->
+    <iconPath>UI/Icons/Genes/Gene_DZ_SphinxRiddle</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <hostile>true</hostile>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>19.9</range>
+      <warmupTime>1.5</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="BigSmallCatfolk.CompProperties_SphinxRiddle">
+        <baseRadius>3</baseRadius>
+        <minRadius>1</minRadius>
+        <maxRadius>20</maxRadius>
+        <chancePerPoint>0.1</chancePerPoint>
+        <minChance>0.01</minChance>
+        <maxChance>0.99</maxChance>
+        <stunAmount>20</stunAmount>
+        <solvedThought>DZ_RiddleSolved</solvedThought>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- One stack per pawn that solved the riddle, each a full -10 (stackedEffectMultiplier 1). -->
+  <ThoughtDef>
+    <defName>DZ_RiddleSolved</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackedEffectMultiplier>1</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>riddle solved</label>
+        <description>Someone answered my riddle. How humiliating.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <GeneDef>
+    <defName>DZ_SphinxRiddle</defName>
+    <label>sphinx's riddle</label>
+    <description>Carriers can pose a riddle that stuns everyone nearby who can't solve it. Each listener who solves it sours the carrier's mood for a day. Usable once every three days.</description>
+    <!-- Egypt icons created by Good Ware - Flaticon (https://www.flaticon.com/free-icons/egypt); credit required. -->
+    <iconPath>UI/Icons/Genes/Gene_DZ_SphinxRiddle</iconPath>
+    <displayCategory>Archite</displayCategory>
+    <abilities>
+      <li>DZ_SphinxRiddle</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>DZ_SphinxRiddle</AbilityDef>
+    </descriptionHyperlinks>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <biostatArc>1</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+
+</Defs>

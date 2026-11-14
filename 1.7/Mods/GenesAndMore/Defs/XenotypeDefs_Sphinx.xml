@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Loaded only with Big and Small - Genes & More (RedMattis.BigSmall.Core): this xenotype uses BS_ genes from it. -->
+  <XenotypeDef>
+    <defName>DZ_Sphinx</defName>
+    <label>Sphinx</label>
+    <description>A variant of catfolk, ancient in wisdom and understanding capable of stunning its foes with its riddles. Its body is a strange mixture of stone and flesh.</description>
+    <iconPath>UI/Icons/Xenotypes/Catfolk</iconPath>
+    <inheritable>true</inheritable>
+    <displayPriority>300</displayPriority>
+    <genes>
+      <li MayRequire="EBSG.Framework">DZ_NineLives</li>
+      <li>DZ_Sphinx_Stats</li>
+      <li>DZ_SphinxRiddle</li>
+      <li>DZ_SandstoneRemains</li>
+      <li>DZ_CatfolkFelineHead</li>
+      <li>Sleepy</li>
+      <li>Body_Standard</li>
+      <li>Body_FemaleOnly</li>
+      <li>Libido_High</li>
+      <li>DZ_CatfolkEars</li>
+      <li>DZ_CatfolkTail</li>
+      <li>DZ_CatfolkClaws</li>
+      <li>DarkVision</li>
+
+      <li>ArchiteMetabolism</li>
+      <li>BS_LargeFrame</li>
+      <li>BS_NaturalArmor_Great</li>
+      <li>NakedSpeed</li>
+      <li>MaxTemp_SmallIncrease</li>
+      <li>MinTemp_SmallDecrease</li>
+      <li>FireResistant</li>
+      <li>Unstoppable</li>
+      <li>WoundHealing_Slow</li>
+      <li>Superclotting</li>
+      <li>Ageless</li>
+      <li>BS_TrulyAgeless</li>
+      <li>DiseaseFree</li>
+      <li>PerfectImmunity</li>
+      <li>BS_PerfectMemory</li>
+
+      <li>AptitudeTerrible_Cooking</li>
+      <li>AptitudePoor_Plants</li>
+      <li>AptitudePoor_Animals</li>
+      <li>AptitudeStrong_Intellectual</li>
+
+      <li>Hair_SandyBlonde</li>
+      <li>Hair_InkBlack</li>
+      <li>Skin_PaleYellow</li>
+      <li>DZ_Skin_Sandstone</li>
+      <li MayRequire="pacca.genevoiceanimalsvanilla">PaccaVoiceVanillaSmallCat</li>
+      <li MayRequire="zzzomborw.commission.nuzzlegene">ZzZomboRW_Commission_PeriodicNuzzleGene</li>
+
+      <li MayRequire="sarg.alphagenes">AG_TableResistance</li>
+      <li MayRequire="sarg.alphagenes">AG_PebbleBlood</li>
+      <li MayRequire="sarg.alphagenes">AG_VolatileMood</li>
+      <li MayRequire="sarg.alphagenes">AG_DangerousRaidPresence</li>
+    </genes>
+  </XenotypeDef>
+
+</Defs>
